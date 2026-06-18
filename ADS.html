@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AIBC Ad</title>
+</head>
+<body>
+    <div id="aibc-ad" style="max-width:728px; margin:0 auto;"></div>
+
+    <script>
+    (function() {
+        var slot = document.getElementById('aibc-ad');
+        var config = {
+            publisherId: 'YOUR_AIBC_PUBLISHER_ID',
+            placementId: 'auto',
+            width: slot.clientWidth || 728,
+            height: 90,
+            responsive: true,
+            metadata: {
+                screenWidth: window.innerWidth,
+                screenHeight: window.innerHeight,
+                devicePixelRatio: window.devicePixelRatio
+            }
+        };
+
+        function loadAd() {
+            if (window.aibc && typeof window.aibc.renderAd === 'function') {
+                window.aibc.renderAd(slot, config);
+            }
+        }
+
+        var script = document.createElement('script');
+        script.src = 'https://ads.aibc.com/sdk.js';
+        script.async = true;
+        script.onload = loadAd;
+        document.head.appendChild(script);
+    })();
+    </script>
+</body>
+</html>
